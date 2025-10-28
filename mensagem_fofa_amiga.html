@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mensagem fofa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffeef8;
+      --bg2: #fff6f0;
+      --card: #ffffff;
+      --accent: #ff7ab6;
+      --muted: #6b6b6b;
+    }
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 20%, var(--bg1), var(--bg2));
+      color:#333;
+      padding:2rem;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+      border-radius:20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding:2.25rem;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(255,122,182,0.12);
+    }
+    .hearts{position:absolute; inset:0; pointer-events:none}
+    .heart{
+      position:absolute;
+      font-size:18px;
+      opacity:0.85;
+      animation: floatUp 6s linear infinite;
+      transform-origin:center;
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(40vh) scale(0.8) rotate(0deg); opacity:0}
+      10%{ opacity:1}
+      100%{ transform: translateY(-20vh) scale(1.15) rotate(30deg); opacity:0}
+    }
+    h1{font-size:1.6rem; margin:0 0 0.5rem; color:var(--accent); font-weight:700}
+    p.lead{font-size:1.05rem; line-height:1.6; margin:0 0 1.2rem; color:#333}
+    .small{color:var(--muted); font-size:0.95rem}
+    .btn{
+      display:inline-block;
+      margin-top:1rem;
+      padding:0.65rem 1rem;
+      background:linear-gradient(90deg, var(--accent), #ff95c9);
+      color:white;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(255,122,182,0.18);
+      transition: transform .12s ease;
+    }
+    .btn:active{transform:translateY(2px)}
+    footer{margin-top:1.2rem}
+    @media (max-width:480px){
+      .card{padding:1.25rem}
+      h1{font-size:1.3rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hearts" aria-hidden="true">
+      <span class="heart" style="left:8%; animation-duration:7s; font-size:20px">💖</span>
+      <span class="heart" style="left:20%; animation-duration:6s; font-size:26px">💗</span>
+      <span class="heart" style="left:38%; animation-duration:8s; font-size:18px">💕</span>
+      <span class="heart" style="left:56%; animation-duration:5.5s; font-size:22px">💞</span>
+      <span class="heart" style="left:74%; animation-duration:7.5s; font-size:24px">💓</span>
+      <span class="heart" style="left:88%; animation-duration:6.2s; font-size:19px">💘</span>
+    </div>
+
+    <h1>oi amiga</h1>
+    <p class="lead">muito feliz que você tenha voltado tava com saudades de você muito bom ver seu sorriso e conversar com você novamente</p>
+
+    <a class="btn" href="#" onclick="giveHug(event)">me manda um abraço virtual 🤗</a>
+
+    <footer class="small">feito com carinho 💕</footer>
+  </div>
+
+  <script>
+    function giveHug(e){
+      e.preventDefault();
+      const btn = e.currentTarget;
+      btn.textContent = 'abraço enviado 🤗';
+      btn.style.pointerEvents = 'none';
+      document.body.animate([
+        {filter: 'brightness(1)'},
+        {filter: 'brightness(1.05)'}
+      ], {duration:180, iterations:3});
+    }
+
+    // subtle random float delays for hearts
+    document.querySelectorAll('.heart').forEach((el,i)=>{
+      el.style.bottom = Math.floor(Math.random()*10) + 'px';
+      el.style.animationDelay = (Math.random()*-6) + 's';
+    });
+  </script>
+</body>
+</html>
